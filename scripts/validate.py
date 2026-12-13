@@ -83,6 +83,10 @@ def spec_log() -> None:
     gap_ok = arrow_json["gap_example_mm"] == wf.symbol_size_mm(10) * 0.5
     out.append(f"symbols={len(symbols)} gap_example={arrow_json['gap_example_mm']} mm (0.5a at 10 m) rule={arrow_json['gap_rule']} -> {'PASS' if len(symbols) == 8 and gap_ok else 'FAIL'}")
     check(len(symbols) == 8 and gap_ok, "AC3 eight arrows and 0.5a gap")
+    arrow_sheet = (ROOT / "assets" / "sheets" / "12-arrows.svg").read_text(encoding="utf-8")
+    rendered_glyphs = arrow_sheet.count("M50,90 L50,28")
+    out.append(f"12-arrows.svg rendered_glyphs={rendered_glyphs} (expected 8) -> {'PASS' if rendered_glyphs == 8 else 'FAIL'}")
+    check(rendered_glyphs == 8, "AC3 arrow sheet draws eight glyphs", f"{rendered_glyphs} glyphs")
     out.append("")
     out.append("[AC4] fictional floor plan with You-are-here marker and orientation note")
     plan = (ROOT / "assets" / "signs" / "03-floor-plan.svg").read_text(encoding="utf-8")
@@ -129,7 +133,7 @@ def assets_log() -> None:
 
 def hygiene_log() -> None:
     needles = ["cph" + "_", "Authorization" + ": Bearer"]
-    local_paths = ["E:\\AI", "C:\\Users"]
+    local_paths = ["E:" + "\\AI", "C:" + "\\Users"]
     out = ["Hygiene scan (secrets, local absolute paths, fictional-data markers)"]
     bad = []
     for path in ROOT.rglob("*"):
@@ -153,11 +157,45 @@ def hygiene_log() -> None:
     check(not bad, "no secrets or local absolute paths in repository", f"{len(bad)} violations")
 
 
+def text_fit_log() -> None:
+    from svgkit import text_width
+
+    out = ["Sign face text fit (estimated advance width vs panel clip rect)"]
+    issues = []
+    checked = 0
+    for svg in sorted((ROOT / "assets" / "signs").glob("*.svg")):
+        body = svg.read_text(encoding="utf-8")
+        panels = [(float(a), float(b), float(c), float(d)) for a, b, c, d in re.findall(
+            r'<clipPath id="[^"]+"><rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', body)]
+        if not panels:
+            continue
+        for match in re.finditer(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*font-size="([\d.]+)"[^>]*text-anchor="(\w+)"[^>]*>([^<]*)</text>', body):
+            x, y, size = float(match.group(1)), float(match.group(2)), float(match.group(3))
+            anchor, value = match.group(4), match.group(5)
+            if not value.strip():
+                continue
+            hits = [p for p in panels if p[1] <= y <= p[1] + p[3] and p[0] <= x <= p[0] + p[2]]
+            if not hits:
+                continue
+            width = text_width(value, size)
+            left = x if anchor == "start" else (x - width / 2 if anchor == "middle" else x - width)
+            checked += 1
+            for px, py, pw, ph in hits:
+                if left < px - 2 or left + width > px + pw + 2:
+                    issues.append(f"  {svg.name}: '{value}' size={size:g} x={x:g} width~{width:.1f} panel={px:.0f}..{px + pw:.0f}")
+    out.extend(issues)
+    out.append(f"checked_text={checked}")
+    out.append(f"out_of_panel_text={len(issues)}")
+    write_log("text-fit.log", out)
+    check(not issues, "sign face text fits inside panels", f"{checked} texts, {len(issues)} out-of-panel")
+
+
 def main() -> int:
     print(f"spec={SPEC_MD.name} chars={len(SPEC_MD.read_text(encoding='utf-8'))}")
     type_scale_log()
     contrast_log()
     spec_log()
+    text_fit_log()
     assets_log()
     hygiene_log()
     failures = [name for ok, name, _ in RESULT if not ok]

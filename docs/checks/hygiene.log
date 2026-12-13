@@ -1,3 +1,3 @@
 Hygiene scan (secrets, local absolute paths, fictional-data markers)
-scanned_files=66
+scanned_files=168
 violations=0

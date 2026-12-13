@@ -1,29 +1,29 @@
 Asset inventory
-[signs] count=10 bytes=176079
+[signs] count=10 bytes=176094
   assets/signs/01-entrance-main.svg 16556
   assets/signs/02-floor-directory.svg 19956
   assets/signs/03-floor-plan.svg 21711
-  assets/signs/04-directional.svg 21608
+  assets/signs/04-directional.svg 21623
   assets/signs/05-zone.svg 15910
   assets/signs/06-door.svg 15438
   assets/signs/07-meeting.svg 15460
   assets/signs/08-workstation.svg 15658
   assets/signs/09-facility.svg 15677
   assets/signs/10-rules.svg 18105
-[sheets] count=5 bytes=97803
+[sheets] count=5 bytes=101935
   assets/sheets/00-hierarchy.svg 14515
   assets/sheets/11-viewing-distance.svg 17270
-  assets/sheets/12-arrows.svg 23249
+  assets/sheets/12-arrows.svg 27381
   assets/sheets/13-floor-plan.svg 20620
   assets/sheets/14-palette.svg 22149
 [arrows] count=1 bytes=2858
   assets/arrows/arrows-8.svg 2858
-[screenshots] count=15 bytes=1175742
+[screenshots] count=15 bytes=1181807
   docs/screenshots/00-hierarchy.png 101028
   docs/screenshots/01-entrance-main.png 76950
   docs/screenshots/02-floor-directory.png 75224
   docs/screenshots/03-floor-plan.png 77369
-  docs/screenshots/04-directional.png 97089
+  docs/screenshots/04-directional.png 97069
   docs/screenshots/05-zone.png 73765
   docs/screenshots/06-door.png 75124
   docs/screenshots/07-meeting.png 77284
@@ -31,7 +31,7 @@ Asset inventory
   docs/screenshots/09-facility.png 73899
   docs/screenshots/10-rules.png 67716
   docs/screenshots/11-viewing-distance.png 78906
-  docs/screenshots/12-arrows.png 63747
+  docs/screenshots/12-arrows.png 69832
   docs/screenshots/13-floor-plan.png 86362
   docs/screenshots/14-palette.png 84435
 [data] count=6 bytes=14403
@@ -41,7 +41,7 @@ Asset inventory
   spec/data/sign-types.json 10443
   spec/data/type-scale.csv 505
   spec/data/type-scale.json 1300
-[spec] count=2 bytes=1262306
-  spec/16-space-wayfinding-spec.md 16187
-  docs/spec/16-space-wayfinding-spec.pdf 1246119
+[spec] count=2 bytes=1262811
+  spec/16-space-wayfinding-spec.md 16211
+  docs/spec/16-space-wayfinding-spec.pdf 1246600
 pdf_pages=24 landscape_pages=16

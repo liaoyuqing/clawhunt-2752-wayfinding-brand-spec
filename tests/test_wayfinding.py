@@ -13,6 +13,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import wayfinding as wf  # noqa: E402
+from svgkit import text_width  # noqa: E402
 
 SIGN_DIR = ROOT / "assets" / "signs"
 SHEET_DIR = ROOT / "assets" / "sheets"
@@ -127,6 +128,12 @@ class ArrowTests(unittest.TestCase):
         for distance in (3, 5, 10, 20):
             self.assertAlmostEqual(wf.symbol_size_mm(distance) * 0.5, wf.symbol_size_mm(distance) / 2)
 
+    def test_arrow_sheet_renders_eight_glyphs(self):
+        sheet = (SHEET_DIR / "12-arrows.svg").read_text(encoding="utf-8")
+        self.assertEqual(sheet.count("M50,90 L50,28"), 8)
+        self.assertIn("25 mm", sheet)
+        self.assertIn("0.5a", sheet)
+
 
 class DrawingTests(unittest.TestCase):
     def test_all_svgs_are_well_formed(self):
@@ -149,6 +156,28 @@ class DrawingTests(unittest.TestCase):
         example = (ROOT / "assets" / "sheets" / "13-floor-plan.svg").read_text(encoding="utf-8")
         self.assertIn("您在此处", example)
         self.assertIn("虚构", example)
+
+    def test_sign_face_text_fits_inside_panels(self):
+        import re
+
+        offenders = []
+        for svg in sorted(SIGN_DIR.glob("*.svg")):
+            body = svg.read_text(encoding="utf-8")
+            panels = [(float(a), float(b), float(c), float(d)) for a, b, c, d in re.findall(
+                r'<clipPath id="[^"]+"><rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', body)]
+            for match in re.finditer(
+                    r'<text x="([\d.]+)" y="([\d.]+)"[^>]*font-size="([\d.]+)"[^>]*text-anchor="(\w+)"[^>]*>([^<]*)</text>', body):
+                x, y, size = float(match.group(1)), float(match.group(2)), float(match.group(3))
+                anchor, value = match.group(4), match.group(5)
+                hits = [p for p in panels if p[1] <= y <= p[1] + p[3] and p[0] <= x <= p[0] + p[2]]
+                if not hits or not value.strip():
+                    continue
+                width = text_width(value, size)
+                left = x if anchor == "start" else (x - width / 2 if anchor == "middle" else x - width)
+                for px, _py, pw, _ph in hits:
+                    if left < px - 2 or left + width > px + pw + 2:
+                        offenders.append(f"{svg.name}: {value} ({size:g} px)")
+        self.assertEqual(offenders, [])
 
     def test_screenshots_and_dimensions(self):
         pngs = sorted(SNAP_DIR.glob("*.png"))

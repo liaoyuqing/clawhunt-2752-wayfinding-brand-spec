@@ -11,7 +11,7 @@
 | 操作系统 | Windows 10/11 x64 | 开发与验证环境 |
 | Python | 3.11.9 | 只用标准库；无 pip 依赖 |
 | Node.js | v26.13.1 | 仅在仓库发布流程使用，本工程运行不需要 |
-| Microsoft Edge | 158.0.4370.61 | 无头渲染 PNG 与打印 PDF；路径 `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` |
+| Microsoft Edge | 158.0.4370.61 | 无头渲染 PNG 与打印 PDF；默认路径或通过 EDGE_PATH 指定 msedge |
 | 字体 | Microsoft YaHei | SVG 与 PDF 中文字体 |
 
 可选：`PyMuPDF` 仅用于 `scripts/validate.py` 统计 PDF 页数；未安装时该项记为 unknown，不影响校验结论。
@@ -38,17 +38,17 @@ python scripts/build.py
 # 预期：built signs=10 reference_sheets=5 scale_rows=4 contrast_pairs=6 arrows=8
 
 python scripts/md2html.py
-# 预期：wrote .../docs/spec/spec-book.html chars=18312
+# 预期：wrote .../docs/spec/spec-book.html chars=18285
 
 python scripts/render.py
 # 预期：rendered_png=15 failures=0 edge=...
 # 同时生成 docs/spec/16-space-wayfinding-spec.pdf（24 页：8 页竖版正文 + 16 页横版图版）
 
-python scripts/validate.py
-# 预期：checks=29 failures=0，退出码 0
+python scripts/validate.py > docs/checks/validate.log 2>&1
+# 预期：checks=31 failures=0，退出码 0
 
-python -m unittest discover -s tests -v
-# 预期：Ran 22 tests ... OK，退出码 0
+python -m unittest discover -s tests -v > docs/checks/tests.log 2>&1
+# 预期：Ran 24 tests ... OK，退出码 0
 ```
 
 `scripts/render.py` 需要 Edge；缺 Edge 时会打印 `EDGE_NOT_FOUND` 并以退出码 2 结束，其余脚本仍可运行。
@@ -63,7 +63,7 @@ scripts/            wayfinding.py 数据与计算；build*.py 生成 SVG；md2ht
 spec/               规范正文 Markdown；data/ 计算数据（CSV/JSON）
 docs/screenshots/   15 张 1600×1200 PNG（04 为 1600×1520）
 docs/spec/          规范 HTML 与 PDF
-docs/checks/        校验日志（type-scale / contrast / spec-validation / assets / hygiene / render）
+docs/checks/        校验日志（type-scale / contrast / spec-validation / text-fit / assets / hygiene / render / validate / tests）
 figma/              Figma 页面结构、Figma 导入说明
 tests/              unittest 测试套件
 ```
@@ -74,7 +74,7 @@ tests/              unittest 测试套件
 | --- | --- | --- | --- |
 | 1. 10 种牌型各有立面图，标注成品尺寸、安装高度、材质 | `assets/signs/01-…10-*.svg` 共 10 张；每张含尺寸标注、安装高度示意或叠加图、材质图例、规格表 | `python scripts/build.py`；`python scripts/validate.py` | `docs/screenshots/*.png`（10 张牌型图）；`docs/checks/spec-validation.log` 的 `[AC1]` 段；`spec/data/sign-types.json` |
 | 2. 视距字高表含 4 个档位并注明标准编号 | `assets/sheets/11-viewing-distance.svg`；规范正文 4.2 表；`spec/data/type-scale.csv` | `python scripts/wayfinding.py`；`python scripts/validate.py` | `docs/checks/type-scale.log`；`docs/checks/spec-validation.log` 的 `[AC2]` 段 |
-| 3. 8 方向箭头以组件交付，箭头与文字间距用数值标注 | `assets/arrows/arrows-8.svg`（8 个 `<symbol>`）；`assets/sheets/12-arrows.svg` 每格标注 `0.5a / 25 mm`；正文 6.2 表 | `python scripts/build.py`；`python scripts/validate.py` | `spec/data/arrows.json`；`docs/checks/spec-validation.log` 的 `[AC3]` 段；`tests/test_wayfinding.py::ArrowTests` |
+| 3. 8 方向箭头以组件交付，箭头与文字间距用数值标注 | `assets/arrows/arrows-8.svg`（8 个 `<symbol>`）；`assets/sheets/12-arrows.svg` 8 格各绘箭头并标注 `0.5a / 25 mm`；正文 6.2 表 | `python scripts/build.py`；`python scripts/validate.py` | `spec/data/arrows.json`；`docs/checks/spec-validation.log` 的 `[AC3]` 段（含 rendered_glyphs=8）；`tests/test_wayfinding.py::ArrowTests` |
 | 4. 楼层导览图使用虚构平面，含「您在此处」与朝向说明 | `assets/signs/03-floor-plan.svg`（牌面）；`assets/sheets/13-floor-plan.svg`（1:200 示例） | `python scripts/build.py`；`python scripts/validate.py` | 两张 SVG 内文本可 grep：`您在此处`、`NORTH IS UP`、`虚构`；`docs/checks/spec-validation.log` 的 `[AC4]` 段 |
 
 ### 视距—字高复算
@@ -125,4 +125,3 @@ tests/              unittest 测试套件
 ## 7 许可与数据
 
 仅用于本订单验收与内部评审；全部空间、房间、编号为虚构，不含客户名称与真实个人信息。
-

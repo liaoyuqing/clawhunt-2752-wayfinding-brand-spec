@@ -1,5 +1,5 @@
 Specification validation (AC mapping)
-text_chars=8726
+text_chars=8740
 
 [AC1] ten sign elevations with size / installation height / material
 01 入口主标识: 2400x1200 mm | 底边离地 900 mm（顶边 2100 mm） | 3 mm 铝板烤漆（哑光）+ 10 mm 亚克力发光字，内置 4000 K 模组 | 01-entrance-main.svg | 01-entrance-main.png | PASS
@@ -22,6 +22,7 @@ rows=4 standard=GB/T 20501.1-2013 clauses=8.5.1、附录 A 表 A.1 -> PASS
 
 [AC3] eight arrow directions as components with numeric text gap
 symbols=8 gap_example=50.0 mm (0.5a at 10 m) rule=箭头角标与首字间距 = 0.5a（允许 0.3a–0.75a） -> PASS
+12-arrows.svg rendered_glyphs=8 (expected 8) -> PASS
 
 [AC4] fictional floor plan with You-are-here marker and orientation note
 03-floor-plan.svg contains 您在此处/NORTH IS UP; 13-floor-plan.svg contains 您在此处/虚构 -> PASS

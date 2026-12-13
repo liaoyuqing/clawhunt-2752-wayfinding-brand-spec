@@ -93,6 +93,8 @@ def main() -> int:
         return 2
     CHECK_DIR.mkdir(parents=True, exist_ok=True)
     SHOT_DIR.mkdir(parents=True, exist_ok=True)
+    def rel(path):
+        return path.relative_to(ROOT).as_posix()
     sources = sorted((ROOT / "assets" / "signs").glob("*.svg")) + sorted((ROOT / "assets" / "sheets").glob("*.svg"))
     lines, failures = [], 0
     for svg in sources:
@@ -100,13 +102,13 @@ def main() -> int:
         code, message = render_png(svg, png)
         if code != 0 or not png.exists():
             failures += 1
-        lines.append(f"{svg.as_posix()} -> {png.as_posix()} | {message}")
+        lines.append(f"{rel(svg)} -> {rel(png)} | {message}")
     if SPEC_HTML.exists():
         code, message = render_pdf(SPEC_HTML, SPEC_PDF)
         if code != 0 or not SPEC_PDF.exists():
             failures += 1
-        lines.append(f"{SPEC_HTML.as_posix()} -> {SPEC_PDF.as_posix()} | {message}")
-    lines.append(f"rendered_png={len(sources) - failures} failures={failures} edge={EDGE}")
+        lines.append(f"{rel(SPEC_HTML)} -> {rel(SPEC_PDF)} | {message}")
+    lines.append(f"rendered_png={len(sources) - failures} failures={failures} edge=msedge")
     out = "\n".join(lines) + "\n"
     (CHECK_DIR / "render.log").write_text(out, encoding="utf-8")
     print(out)

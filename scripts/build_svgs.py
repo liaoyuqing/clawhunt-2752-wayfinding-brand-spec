@@ -159,9 +159,20 @@ def content_directional(s, x, y, w, h, a_mm=100):
     ay = y + h / 2 - a_mm * s / 2
     out.append(arrow(ax, ay, a_mm * s, 0, PAPER))
     tx = ax + a_mm * s + 0.5 * a_mm * s
-    out.append(t(tx, y + h * 0.52, "会议室", 60 * s, PAPER, "start", "700"))
-    out.append(t(tx, y + h * 0.79, "MEETING ROOMS", 46 * s, PAPER, "start", "500", tracking=1.5 * s))
-    out.append(t(x + w * 0.955, y + h * 0.16, "L2", 22 * s, BRASS, "end", "700"))
+    cn, en = "会议室", "MEETING ROOMS"
+    cn_size, en_size = 60 * s, 46 * s
+    cn_avail = x + w - tx - max(4.0, 0.06 * w)
+    en_avail = x + w - tx - max(4.0, 0.10 * w)
+    cn_width = text_width(cn, cn_size)
+    if cn_width > cn_avail:
+        cn_size *= cn_avail / cn_width
+    en_width = text_width(en, en_size) * 1.12 + 1.5 * s * max(0, len(en) - 1)
+    if en_width > en_avail:
+        en_size = max(4.0, en_size * en_avail / en_width)
+        en_width = text_width(en, en_size) * 1.12
+    out.append(t(tx, y + h * 0.52, cn, cn_size, PAPER, "start", "700"))
+    out.append(t(tx, y + h * 0.80, en, en_size, PAPER, "start", "500", tracking=min(1.5 * s, en_avail / max(len(en), 1) * 0.05)))
+    out.append(t(x + w * 0.92, y + h * 0.16, "L2", max(8.0, 22 * s), BRASS, "end", "700"))
     return "".join(out)
 
 
