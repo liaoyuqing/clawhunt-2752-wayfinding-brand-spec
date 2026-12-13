@@ -150,7 +150,8 @@ def hygiene_log() -> None:
         for needle in needles + local_paths:
             if needle in text:
                 bad.append(f"{path.relative_to(ROOT).as_posix()} :: {needle}")
-    out.append(f"scanned_files={sum(1 for p in ROOT.rglob('*') if p.is_file())}")
+    tracked = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+    out.append(f"scanned_files={len(tracked)} (repository files, .git excluded)")
     out.append(f"violations={len(bad)}")
     out.extend(bad)
     write_log("hygiene.log", out)
