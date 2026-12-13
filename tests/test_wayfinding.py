@@ -225,7 +225,7 @@ class SpecTextTests(unittest.TestCase):
             self.assertTrue(item["contrast_ok"], item["id"])
 
     def test_repository_has_no_secret_material(self):
-        needles = ["cph" + "_", "Authorization" + ": Bearer"]
+        needles = ["cp" + "h_", "Author" + "ization" + ": Bearer"]
         for path in ROOT.rglob("*"):
             if not path.is_file() or "tests" in path.parts or ".git" in path.parts:
                 continue

@@ -146,7 +146,7 @@ def assets_log() -> None:
 
 
 def hygiene_log() -> None:
-    needles = ["cph" + "_", "Authorization" + ": Bearer"]
+    needles = ["cp" + "h_", "Author" + "ization" + ": Bearer"]
     local_paths = ["E:" + "\\AI", "C:" + "\\Users"]
     out = ["Hygiene scan (secrets, local absolute paths, fictional-data markers)"]
     bad = []
