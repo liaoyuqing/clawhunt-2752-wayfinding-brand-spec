@@ -318,7 +318,7 @@ def write_data() -> dict:
                     "formula": "a = 0.01D; 中文字高 >= 0.3a; 英文字高 >= 0.23a; 设计值另按 D/250 复核",
                     "rows": scale}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8", newline=chr(10))
     with (DATA_DIR / "type-scale.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["distance_m", "symbol_a_mm", "cn_min_mm", "en_min_mm",
                          "cn_design_mm", "en_design_mm", "basis"])
         for r in scale:
@@ -327,7 +327,7 @@ def write_data() -> dict:
 
     contrasts = contrast_rows()
     with (DATA_DIR / "contrast-pairs.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["foreground", "background", "fg_hex", "bg_hex", "ratio", "min", "pass", "role"])
         for r in contrasts:
             writer.writerow([r["foreground"], r["background"], r["fg_hex"], r["bg_hex"],

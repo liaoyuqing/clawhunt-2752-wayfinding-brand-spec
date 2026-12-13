@@ -34,12 +34,12 @@ Asset inventory
   docs/screenshots/12-arrows.png 69832
   docs/screenshots/13-floor-plan.png 86362
   docs/screenshots/14-palette.png 84435
-[data] count=6 bytes=13962
+[data] count=6 bytes=13950
   spec/data/arrows.json 939
-  spec/data/contrast-pairs.csv 634
+  spec/data/contrast-pairs.csv 627
   spec/data/palette.json 502
   spec/data/sign-types.json 10125
-  spec/data/type-scale.csv 505
+  spec/data/type-scale.csv 500
   spec/data/type-scale.json 1257
 [spec] count=2 bytes=1262811
   spec/16-space-wayfinding-spec.md 16211

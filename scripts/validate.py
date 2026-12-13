@@ -150,7 +150,8 @@ def hygiene_log() -> None:
         for needle in needles + local_paths:
             if needle in text:
                 bad.append(f"{path.relative_to(ROOT).as_posix()} :: {needle}")
-    tracked = [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+    skipped = {".git", "__pycache__", ".pytest_cache"}
+    tracked = [p for p in ROOT.rglob("*") if p.is_file() and not skipped & set(p.parts)]
     out.append(f"scanned_files={len(tracked)} (repository files, .git excluded)")
     out.append(f"violations={len(bad)}")
     out.extend(bad)
