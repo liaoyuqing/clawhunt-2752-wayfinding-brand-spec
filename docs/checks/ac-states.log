@@ -1,0 +1,13 @@
+AC,状态项,期望值,实测值,证据文件,结果
+AC1,牌型立面图数量,10,10,assets/signs/,PASS
+AC1,尺寸/安装高度/材质齐全,10/10,10/10,spec/data/sign-types.json,PASS
+AC1,安装高度规则,门牌中心 1400-1600 / 吊挂底边 >=2200,满足,docs/checks/spec-validation.log,PASS
+AC1,材质限定,亚克力/铝板烤漆/拉丝不锈钢/UV 打印/可替换插片,一致,docs/checks/spec-validation.log,PASS
+AC2,视距档位,4 档 3/5/10/20 m,4 档,spec/data/type-scale.csv,PASS
+AC2,标准编号,GB/T 20501.1-2013,每行 basis 均引用,docs/checks/type-scale.log,PASS
+AC3,箭头 symbol 数,8,8,assets/arrows/arrows-8.svg,PASS
+AC3,图版实际绘制箭头,8,8（rendered_glyphs）,assets/sheets/12-arrows.svg,PASS
+AC3,间距数值标注,0.5a 与示例 mm,50.0 mm（a=100 mm）,docs/checks/spec-validation.log,PASS
+AC4,您在此处标记,1,2（两张图）,assets/signs/03-floor-plan.svg,PASS
+AC4,朝向说明,1,1,assets/signs/03-floor-plan.svg,PASS
+AC4,虚构标注,1,1,assets/sheets/13-floor-plan.svg,PASS

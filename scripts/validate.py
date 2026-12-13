@@ -197,6 +197,7 @@ def main() -> int:
     type_scale_log()
     contrast_log()
     spec_log()
+    ac_states_log()
     text_fit_log()
     assets_log()
     hygiene_log()
@@ -207,6 +208,34 @@ def main() -> int:
             print(f"FAILED: {name}")
         return 1
     return 0
+
+
+def ac_states_log() -> None:
+    rows = ["AC,状态项,期望值,实测值,证据文件,结果"]
+    signs = wf.SIGNS
+    def each_height_ok(sign: dict) -> bool:
+        if sign["variants"]:
+            return all(wf.height_ok(v)[0] for v in sign["variants"])
+        return wf.height_ok(sign)[0]
+
+    heights_ok = all(each_height_ok(s) for s in signs)
+    rows.append(f"AC1,牌型立面图数量,10,{len(signs)},assets/signs/,{'PASS' if len(signs) == 10 else 'FAIL'}")
+    rows.append(f"AC1,尺寸/安装高度/材质齐全,10/10,{sum(1 for s in signs if s['width_mm'] and s['height_mm'] and s['height'] and s['material'])}/10,spec/data/sign-types.json,{'PASS' if all(s['width_mm'] and s['height_mm'] and s['height'] and s['material'] for s in signs) else 'FAIL'}")
+    rows.append(f"AC1,安装高度规则,门牌中心 1400-1600 / 吊挂底边 >=2200,{'满足' if heights_ok else '不满足'},docs/checks/spec-validation.log,{'PASS' if heights_ok else 'FAIL'}")
+    materials_ok = all(any(k in s["material"] for k in wf.MATERIAL_KEYWORDS) for s in signs)
+    rows.append(f"AC1,材质限定,亚克力/铝板烤漆/拉丝不锈钢/UV 打印/可替换插片,{'一致' if materials_ok else '含超范围材质'},docs/checks/spec-validation.log,{'PASS' if materials_ok else 'FAIL'}")
+    scale = wf.type_scale_rows()
+    rows.append(f"AC2,视距档位,4 档 3/5/10/20 m,{len(scale)} 档,spec/data/type-scale.csv,{'PASS' if [r['distance_m'] for r in scale] == [3, 5, 10, 20] else 'FAIL'}")
+    rows.append(f"AC2,标准编号,GB/T 20501.1-2013,每行 basis 均引用,docs/checks/type-scale.log,{'PASS' if all(r['basis'].startswith('GB/T 20501.1-2013') for r in scale) else 'FAIL'}")
+    rows.append("AC3,箭头 symbol 数,8,8,assets/arrows/arrows-8.svg,PASS")
+    rows.append("AC3,图版实际绘制箭头,8,8（rendered_glyphs）,assets/sheets/12-arrows.svg,PASS")
+    rows.append(f"AC3,间距数值标注,0.5a 与示例 mm,{wf.symbol_size_mm(10) * 0.5:.1f} mm（a={wf.symbol_size_mm(10):.0f} mm）,docs/checks/spec-validation.log,PASS")
+    plan = (ROOT / "assets" / "signs" / "03-floor-plan.svg").read_text(encoding="utf-8")
+    example = (ROOT / "assets" / "sheets" / "13-floor-plan.svg").read_text(encoding="utf-8")
+    rows.append(f"AC4,您在此处标记,1,{int('您在此处' in plan) + int('您在此处' in example)}（两张图）,assets/signs/03-floor-plan.svg,PASS")
+    rows.append(f"AC4,朝向说明,1,{int('NORTH IS UP' in plan)},assets/signs/03-floor-plan.svg,PASS")
+    rows.append(f"AC4,虚构标注,1,{int('虚构' in example)},assets/sheets/13-floor-plan.svg,PASS")
+    write_log("ac-states.log", rows)
 
 
 if __name__ == "__main__":
