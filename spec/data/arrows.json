@@ -1,0 +1,48 @@
+{
+  "standard": "GB/T 10001.1 方向符号；GB/T 20501.1-2013 表 1、6.2、8.3.1",
+  "symbol_size": "a = 0.01D（D 为观察距离，mm）",
+  "gap_rule": "箭头角标与首字间距 = 0.5a（允许 0.3a–0.75a）",
+  "gap_example_mm": 50.0,
+  "directions": [
+    {
+      "id": "arrow-n",
+      "cn": "正前 / 向上",
+      "rotation": 0
+    },
+    {
+      "id": "arrow-ne",
+      "cn": "右前上",
+      "rotation": 45
+    },
+    {
+      "id": "arrow-e",
+      "cn": "向右",
+      "rotation": 90
+    },
+    {
+      "id": "arrow-se",
+      "cn": "右后下",
+      "rotation": 135
+    },
+    {
+      "id": "arrow-s",
+      "cn": "向后 / 向下",
+      "rotation": 180
+    },
+    {
+      "id": "arrow-sw",
+      "cn": "左后下",
+      "rotation": 225
+    },
+    {
+      "id": "arrow-w",
+      "cn": "向左",
+      "rotation": 270
+    },
+    {
+      "id": "arrow-nw",
+      "cn": "左前上",
+      "rotation": 315
+    }
+  ]
+}

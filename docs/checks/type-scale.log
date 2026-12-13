@@ -1,0 +1,8 @@
+Type scale validation
+standard: GB/T 20501.1-2013 8.5.1、附录 A 表 A.1
+formula: a = 0.01D; cn >= 0.3a; en >= 0.23a; design >= max(min, D/250), rounded up to 0.5 mm
+distance_m,symbol_a_mm,cn_min_mm,en_min_mm,cn_design_mm,en_design_mm,recomputed_ok
+3,30.0,9.0,6.9,12.0,9.5,yes
+5,50.0,15.0,11.5,20.0,15.5,yes
+10,100.0,30.0,23.0,40.0,31.0,yes
+20,200.0,60.0,46.0,80.0,62.0,yes

@@ -1,0 +1,31 @@
+﻿spec=16-space-wayfinding-spec.md chars=8726
+[PASS] type scale 3 m row recomputes
+[PASS] type scale 5 m row recomputes
+[PASS] type scale 10 m row recomputes
+[PASS] type scale 20 m row recomputes
+[PASS] contrast paper on ink :: 14.57:1
+[PASS] contrast ink on paper :: 14.57:1
+[PASS] contrast ink on brass :: 6.91:1
+[PASS] contrast paper on teal :: 6.94:1
+[PASS] contrast ink on stone :: 12.5:1
+[PASS] contrast paper on safety_red :: 5.85:1
+[PASS] AC1 sign 01 �������ʶ
+[PASS] AC1 sign 02 ¥��������
+[PASS] AC1 sign 03 ¥��ƽ�浼��ͼ
+[PASS] AC1 sign 04 ����ָʾ��
+[PASS] AC1 sign 05 ����ʶ����
+[PASS] AC1 sign 06 ����
+[PASS] AC1 sign 07 ��������
+[PASS] AC1 sign 08 ��λ��
+[PASS] AC1 sign 09 ������ʩ��
+[PASS] AC1 sign 10 ��ʾ��涨��
+[PASS] AC2 four rows cite standard
+[PASS] AC3 eight arrows and 0.5a gap
+[PASS] AC4 fictional plan, marker and orientation
+[PASS] spec documents L1-L4
+[PASS] spec names all ten sign types
+[PASS] spec keeps fire signs as standard artwork
+[PASS] spec states 0.5a arrow gap
+[PASS] specification PDF exists :: 1246119 bytes
+[PASS] no secrets or local absolute paths in repository :: 0 violations
+checks=29 failures=0

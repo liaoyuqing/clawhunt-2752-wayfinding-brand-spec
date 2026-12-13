@@ -1,0 +1,38 @@
+﻿python : test_eight_direction_symbols (test_wayfinding.ArrowTests.test_eight_direction_symbols) ... ok
+At line:1 char:176
++ ... work\2752\repo"; python -m unittest discover -s tests -v 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_eight_dire...symbols) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_gap_rule_is_half_symbol_size (test_wayfinding.ArrowTests.test_gap_rule_is_half_symbol_size) ... ok
+test_all_svgs_are_well_formed (test_wayfinding.DrawingTests.test_all_svgs_are_well_formed) ... ok
+test_floor_plan_is_fictional_with_you_are_here_and_north (test_wayfinding.DrawingTests.test_floor_plan_is_fictional_wit
+h_you_are_here_and_north) ... ok
+test_screenshots_and_dimensions (test_wayfinding.DrawingTests.test_screenshots_and_dimensions) ... ok
+test_spec_pdf_exists (test_wayfinding.DrawingTests.test_spec_pdf_exists) ... ok
+test_ten_sign_elevations_and_five_reference_sheets (test_wayfinding.DrawingTests.test_ten_sign_elevations_and_five_refe
+rence_sheets) ... ok
+test_contrast_pairs_all_pass (test_wayfinding.SignFamilyTests.test_contrast_pairs_all_pass) ... ok
+test_each_sign_has_size_height_material (test_wayfinding.SignFamilyTests.test_each_sign_has_size_height_material) ... o
+k
+test_every_sign_contrast_passes (test_wayfinding.SignFamilyTests.test_every_sign_contrast_passes) ... ok
+test_font_sizes_meet_scale_table (test_wayfinding.SignFamilyTests.test_font_sizes_meet_scale_table) ... ok
+test_installation_heights_meet_rules (test_wayfinding.SignFamilyTests.test_installation_heights_meet_rules) ... ok
+test_materials_are_allowed (test_wayfinding.SignFamilyTests.test_materials_are_allowed) ... ok
+test_ten_sign_types (test_wayfinding.SignFamilyTests.test_ten_sign_types) ... ok
+test_arrow_gap_and_floor_plan_rules_are_documented (test_wayfinding.SpecTextTests.test_arrow_gap_and_floor_plan_rules_a
+re_documented) ... ok
+test_data_files_cover_all_signs (test_wayfinding.SpecTextTests.test_data_files_cover_all_signs) ... ok
+test_four_levels_and_ten_signs_are_documented (test_wayfinding.SpecTextTests.test_four_levels_and_ten_signs_are_documen
+ted) ... ok
+test_repository_has_no_secret_material (test_wayfinding.SpecTextTests.test_repository_has_no_secret_material) ... ok
+test_standard_numbers_are_cited (test_wayfinding.SpecTextTests.test_standard_numbers_are_cited) ... ok
+test_design_values_match_drawing_data (test_wayfinding.TypeScaleTests.test_design_values_match_drawing_data) ... ok
+test_formula_matches_standard (test_wayfinding.TypeScaleTests.test_formula_matches_standard) ... ok
+test_four_viewing_distances (test_wayfinding.TypeScaleTests.test_four_viewing_distances) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.045s
+
+OK

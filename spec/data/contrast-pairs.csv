@@ -1,0 +1,7 @@
+foreground,background,fg_hex,bg_hex,ratio,min,pass,role
+paper,ink,#F6F2E9,#10222E,14.57,4.5,True,一级：入口主标识 / 吊挂方向牌（深底浅字）
+ink,paper,#10222E,#F6F2E9,14.57,4.5,True,二级：楼层索引 / 区域指引 / 门牌（浅底深字）
+ink,brass,#10222E,#C8A45C,6.91,4.5,True,铜金强调块上的深色字（铜金不作浅色文字底色）
+paper,teal,#F6F2E9,#1E5A66,6.94,4.5,True,公共设施牌（深青底浅字）
+ink,stone,#10222E,#E7E1D5,12.5,4.5,True,提示与规定牌的次级信息区
+paper,safety_red,#F6F2E9,#B3261E,5.85,4.5,True,安全标志辅助文字（仅限标准原图配套）

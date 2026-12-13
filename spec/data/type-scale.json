@@ -1,0 +1,43 @@
+{
+  "standard": "GB/T 20501.1-2013",
+  "clauses": "8.5.1、附录 A 表 A.1",
+  "formula": "a = 0.01D; 中文字高 >= 0.3a; 英文字高 >= 0.23a; 设计值另按 D/250 复核",
+  "rows": [
+    {
+      "distance_m": 3,
+      "symbol_a_mm": 30.0,
+      "cn_min_mm": 9.0,
+      "en_min_mm": 6.9,
+      "cn_design_mm": 12.0,
+      "en_design_mm": 9.5,
+      "basis": "GB/T 20501.1-2013 8.5.1、附录 A 表 A.1（a=0.01D；中 0.3a、英 0.23a）"
+    },
+    {
+      "distance_m": 5,
+      "symbol_a_mm": 50.0,
+      "cn_min_mm": 15.0,
+      "en_min_mm": 11.5,
+      "cn_design_mm": 20.0,
+      "en_design_mm": 15.5,
+      "basis": "GB/T 20501.1-2013 8.5.1、附录 A 表 A.1（a=0.01D；中 0.3a、英 0.23a）"
+    },
+    {
+      "distance_m": 10,
+      "symbol_a_mm": 100.0,
+      "cn_min_mm": 30.0,
+      "en_min_mm": 23.0,
+      "cn_design_mm": 40.0,
+      "en_design_mm": 31.0,
+      "basis": "GB/T 20501.1-2013 8.5.1、附录 A 表 A.1（a=0.01D；中 0.3a、英 0.23a）"
+    },
+    {
+      "distance_m": 20,
+      "symbol_a_mm": 200.0,
+      "cn_min_mm": 60.0,
+      "en_min_mm": 46.0,
+      "cn_design_mm": 80.0,
+      "en_design_mm": 62.0,
+      "basis": "GB/T 20501.1-2013 8.5.1、附录 A 表 A.1（a=0.01D；中 0.3a、英 0.23a）"
+    }
+  ]
+}

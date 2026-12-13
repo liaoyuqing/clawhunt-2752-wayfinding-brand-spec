@@ -1,0 +1,32 @@
+{
+  "ink": {
+    "hex": "#10222E",
+    "cn": "深墨蓝",
+    "en": "Deep Ink"
+  },
+  "paper": {
+    "hex": "#F6F2E9",
+    "cn": "暖白",
+    "en": "Warm Paper"
+  },
+  "brass": {
+    "hex": "#C8A45C",
+    "cn": "铜金",
+    "en": "Brass"
+  },
+  "teal": {
+    "hex": "#1E5A66",
+    "cn": "深青",
+    "en": "Deep Teal"
+  },
+  "stone": {
+    "hex": "#E7E1D5",
+    "cn": "浅石",
+    "en": "Light Stone"
+  },
+  "safety_red": {
+    "hex": "#B3261E",
+    "cn": "安全红",
+    "en": "Safety Red"
+  }
+}

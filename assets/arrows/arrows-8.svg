@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+<title>8-direction arrow symbols (GB/T 10001.1 geometry)</title>
+<defs>
+<symbol id="arrow-n" viewBox="0 0 100 100">
+<g transform="rotate(0,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-ne" viewBox="0 0 100 100">
+<g transform="rotate(45,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-e" viewBox="0 0 100 100">
+<g transform="rotate(90,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-se" viewBox="0 0 100 100">
+<g transform="rotate(135,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-s" viewBox="0 0 100 100">
+<g transform="rotate(180,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-sw" viewBox="0 0 100 100">
+<g transform="rotate(225,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-w" viewBox="0 0 100 100">
+<g transform="rotate(270,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="arrow-nw" viewBox="0 0 100 100">
+<g transform="rotate(315,50,50)">
+<path d="M50,90 L50,28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+<path d="M28,48 L50,26 L72,48" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+</defs>
+</svg>

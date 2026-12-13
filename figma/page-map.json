@@ -1,0 +1,126 @@
+{
+  "page": "16 空间导视规范",
+  "version": "1.0",
+  "frames": [
+    {
+      "order": "00",
+      "name": "00 导视层级体系 / Wayfinding Hierarchy",
+      "file": "assets/sheets/00-hierarchy.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "00 基础"
+    },
+    {
+      "order": "01",
+      "name": "01 入口主标识 / Entrance Main Sign",
+      "file": "assets/signs/01-entrance-main.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "02",
+      "name": "02 楼层总索引 / Floor Directory",
+      "file": "assets/signs/02-floor-directory.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "03",
+      "name": "03 楼层平面导览图 / Floor Guide Map",
+      "file": "assets/signs/03-floor-plan.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "04",
+      "name": "04 方向指示牌 / Directional Sign",
+      "file": "assets/signs/04-directional.svg",
+      "width": 1600,
+      "height": 1520,
+      "section": "01 牌型"
+    },
+    {
+      "order": "05",
+      "name": "05 区域识别牌 / Zone Identification",
+      "file": "assets/signs/05-zone.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "06",
+      "name": "06 门牌 / Door Plate",
+      "file": "assets/signs/06-door.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "07",
+      "name": "07 会议室牌 / Meeting Room Plate",
+      "file": "assets/signs/07-meeting.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "08",
+      "name": "08 工位牌 / Workstation Plate",
+      "file": "assets/signs/08-workstation.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "09",
+      "name": "09 公共设施牌 / Facility Sign",
+      "file": "assets/signs/09-facility.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "10",
+      "name": "10 提示与规定牌 / House Rules Sign",
+      "file": "assets/signs/10-rules.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "01 牌型"
+    },
+    {
+      "order": "11",
+      "name": "11 视距与字高 / Viewing Distance",
+      "file": "assets/sheets/11-viewing-distance.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "00 基础"
+    },
+    {
+      "order": "12",
+      "name": "12 八方向箭头 / 8-Direction Arrows",
+      "file": "assets/sheets/12-arrows.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "02 组件与示例"
+    },
+    {
+      "order": "13",
+      "name": "13 楼层导览图示例 / Floor Guide Example",
+      "file": "assets/sheets/13-floor-plan.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "02 组件与示例"
+    },
+    {
+      "order": "14",
+      "name": "14 色彩材质与对比度 / Colour Material Contrast",
+      "file": "assets/sheets/14-palette.svg",
+      "width": 1600,
+      "height": 1200,
+      "section": "02 组件与示例"
+    }
+  ]
+}

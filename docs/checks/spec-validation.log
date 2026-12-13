@@ -1,0 +1,29 @@
+Specification validation (AC mapping)
+text_chars=8726
+
+[AC1] ten sign elevations with size / installation height / material
+01 入口主标识: 2400x1200 mm | 底边离地 900 mm（顶边 2100 mm） | 3 mm 铝板烤漆（哑光）+ 10 mm 亚克力发光字，内置 4000 K 模组 | 01-entrance-main.svg | 01-entrance-main.png | PASS
+02 楼层总索引: 1200x1800 mm | 牌面中心离地 1500 mm（1.4–1.6 m 视高带） | 3 mm 铝板烤漆 + 可替换插片导轨（1 mm 铝片，磁吸压条） | 02-floor-directory.svg | 02-floor-directory.png | PASS
+03 楼层平面导览图: 1000x1400 mm | 牌面中心离地 1500 mm | 3 mm UV 打印亚克力面板 + 铝框，哑光覆膜 | 03-floor-plan.svg | 03-floor-plan.png | PASS
+04 方向指示牌: 1200x300 mm | 吊挂底边 ≥ 2200 mm；墙贴中心 1500 mm；落地顶边 1800 mm | 铝板烤漆（双面）/ 亚克力 UV / 拉丝不锈钢折弯，哑光 | 04-directional.svg | 04-directional.png | PASS
+05 区域识别牌: 800x400 mm | 牌面中心离地 1500 mm | 5 mm 亚克力 UV 打印 + 铝边条，圆角 R10 | 05-zone.svg | 05-zone.png | PASS
+06 门牌: 300x150 mm | 牌面中心离地 1500 mm（允许 1400–1600 mm） | 3 mm 亚克力 + 2 mm 铝底板，圆角 R6 | 06-door.svg | 06-door.png | PASS
+07 会议室牌: 400x200 mm | 牌面中心离地 1500 mm | 5 mm 亚克力 + 可替换插片（会议室名 / 状态） | 07-meeting.svg | 07-meeting.png | PASS
+08 工位牌: 200x100 mm | 台面 750 mm + 250 mm（牌面中心离地约 1000 mm） | 3 mm 亚克力 + 铝合金夹，双面丝印 | 08-workstation.svg | 08-workstation.png | PASS
+09 公共设施牌: 250x250 mm | 牌面中心离地 1500 mm | 5 mm 亚克力 UV 打印（圆角 R8），图形符号按 GB/T 10001.1 原图置入 | 09-facility.svg | 09-facility.png | PASS
+10 提示与规定牌: 600x900 mm | 牌面中心离地 1500 mm | 3 mm 铝板烤漆 + UV 打印（哑光） | 10-rules.svg | 10-rules.png | PASS
+
+[AC2] four viewing-distance rows with standard number
+rows=4 standard=GB/T 20501.1-2013 clauses=8.5.1、附录 A 表 A.1 -> PASS
+  3 m: a=30.0 mm, min 9.0/6.9 mm, design 12.0/9.5 mm
+  5 m: a=50.0 mm, min 15.0/11.5 mm, design 20.0/15.5 mm
+  10 m: a=100.0 mm, min 30.0/23.0 mm, design 40.0/31.0 mm
+  20 m: a=200.0 mm, min 60.0/46.0 mm, design 80.0/62.0 mm
+
+[AC3] eight arrow directions as components with numeric text gap
+symbols=8 gap_example=50.0 mm (0.5a at 10 m) rule=箭头角标与首字间距 = 0.5a（允许 0.3a–0.75a） -> PASS
+
+[AC4] fictional floor plan with You-are-here marker and orientation note
+03-floor-plan.svg contains 您在此处/NORTH IS UP; 13-floor-plan.svg contains 您在此处/虚构 -> PASS
+
+[Cross-cutting] four levels, ten sign names, fire-safety rule, arrow gap text
