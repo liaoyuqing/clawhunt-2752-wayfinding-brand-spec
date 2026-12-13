@@ -184,7 +184,7 @@ def main() -> int:
             + cover + body + figure_appendix() + "</body></html>")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
-    print(f"wrote {OUT.as_posix()} chars={len(page)}")
+    print(f"wrote {OUT.relative_to(ROOT).as_posix()} chars={len(page)}")
     return 0
 
 
