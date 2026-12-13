@@ -55,13 +55,22 @@ python -m unittest discover -s tests -v > docs/checks/tests.log 2>&1
 
 复跑说明：`build.py`、`md2html.py`、`validate.py` 的输出逐字节确定（生成文件统一 LF 换行，`.gitattributes` 固定 `eol=lf`）；`render.py` 每次重写 PDF 会更新文件内的创建时间元数据，因此 PDF 字节不同但页数与页面内容一致；`docs/checks/tests.log` 记录当次测试耗时。
 
+### 离线可复现自检（无需 Edge / 无网络 / 无系统字体）
+
+```powershell
+python scripts/selftest.py
+# 预期：selftest: OK checks=49，退出码 0
+```
+
+`scripts/selftest.py` 只用 Python 标准库：先把仓库复制到临时目录，在该目录重跑 `build.py` 与 `md2html.py`，把生成的 23 个文件（16 个 SVG、6 个 `spec/data/*`、1 个 `spec-book.html`）与已提交版本逐字节比对；再在临时目录跑 `validate.py`（checks=31 failures=0）与 `unittest`（24 条 OK）；最后校验已提交 PDF（`%PDF-` 头、24 页、>1,200,000 字节）与 15 张 PNG 的 IHDR 尺寸。任一项不通过会打印 `selftest: FAIL <项>` 并退出 1。它不写仓库内任何文件，完整 PDF 重生成（`scripts/render.py`）保持可选，已提交的 PDF 可直接做结构校验。
+
 ## 2 目录
 
 ```text
 assets/signs/       10 张牌型立面图（01-entrance-main.svg … 10-rules.svg）
 assets/sheets/      5 张参考图版（00 层级、11 字高、12 箭头、13 平面、14 色彩）
 assets/arrows/      arrows-8.svg（8 个 symbol）与 arrows.json
-scripts/            wayfinding.py 数据与计算；build*.py 生成 SVG；md2html.py；render.py；validate.py
+scripts/            wayfinding.py 数据与计算；build*.py 生成 SVG；md2html.py；render.py；validate.py；selftest.py（离线自检）
 spec/               规范正文 Markdown；data/ 计算数据（CSV/JSON）
 docs/screenshots/   15 张 1600×1200 PNG（04 为 1600×1520）
 docs/spec/          规范 HTML 与 PDF
