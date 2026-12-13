@@ -65,7 +65,7 @@ scripts/            wayfinding.py 数据与计算；build*.py 生成 SVG；md2ht
 spec/               规范正文 Markdown；data/ 计算数据（CSV/JSON）
 docs/screenshots/   15 张 1600×1200 PNG（04 为 1600×1520）
 docs/spec/          规范 HTML 与 PDF
-docs/checks/        校验日志（type-scale / contrast / spec-validation / text-fit / assets / hygiene / render / validate / tests）
+docs/checks/        校验日志（type-scale / contrast / spec-validation / text-fit / ac-states / assets / hygiene / render / validate / tests）
 figma/              Figma 页面结构、Figma 导入说明
 tests/              unittest 测试套件
 ```
