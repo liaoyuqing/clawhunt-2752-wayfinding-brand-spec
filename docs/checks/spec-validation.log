@@ -12,6 +12,7 @@ text_chars=8740
 08 工位牌: 200x100 mm | 台面 750 mm + 250 mm（牌面中心离地约 1000 mm） | 3 mm 亚克力 + 铝合金夹，双面丝印 | 08-workstation.svg | 08-workstation.png | PASS
 09 公共设施牌: 250x250 mm | 牌面中心离地 1500 mm | 5 mm 亚克力 UV 打印（圆角 R8），图形符号按 GB/T 10001.1 原图置入 | 09-facility.svg | 09-facility.png | PASS
 10 提示与规定牌: 600x900 mm | 牌面中心离地 1500 mm | 3 mm 铝板烤漆 + UV 打印（哑光） | 10-rules.svg | 10-rules.png | PASS
+summary: height_ok=12/12 font_ok=10/10 material_ok=10/10 contrast_ok=6/6
 
 [AC2] four viewing-distance rows with standard number
 rows=4 standard=GB/T 20501.1-2013 clauses=8.5.1、附录 A 表 A.1 -> PASS

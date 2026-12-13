@@ -51,7 +51,7 @@ python -m unittest discover -s tests -v > docs/checks/tests.log 2>&1
 # 预期：Ran 24 tests ... OK，退出码 0
 ```
 
-`scripts/render.py` 需要 Edge；缺 Edge 时会打印 `EDGE_NOT_FOUND` 并以退出码 2 结束，其余脚本仍可运行。
+`scripts/render.py` 需要 Edge；缺 Edge 时会打印 `EDGE_NOT_FOUND` 并以退出码 2 结束，其余脚本仍可运行。该脚本自己写 `docs/checks/render.log`，请勿用 shell 重定向指向同一路径（Windows 会因文件被占用报 PermissionError）。
 
 复跑说明：`build.py`、`md2html.py`、`validate.py` 的输出逐字节确定（生成文件统一 LF 换行，`.gitattributes` 固定 `eol=lf`）；`render.py` 每次重写 PDF 会更新文件内的创建时间元数据，因此 PDF 字节不同但页数与页面内容一致；`docs/checks/tests.log` 记录当次测试耗时。
 

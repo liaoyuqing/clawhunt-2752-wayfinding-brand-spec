@@ -67,6 +67,20 @@ def spec_log() -> None:
               and bool(sign["height"]) and any(k in sign["material"] for k in wf.MATERIAL_KEYWORDS))
         out.append(f"{sign['no']} {sign['cn']}: {sign['width_mm']}x{sign['height_mm']} mm | {sign['height']} | {sign['material']} | {svg.name} | {png.name} | {'PASS' if ok else 'FAIL'}")
         check(ok, f"AC1 sign {sign['no']} {sign['cn']}")
+    def height_units() -> list:
+        items = []
+        for sign in wf.SIGNS:
+            items.extend(sign["variants"] if sign["variants"] else [sign])
+        return items
+
+    units = height_units()
+    h_ok = sum(1 for u in units if wf.height_ok(u)[0])
+    f_ok = sum(1 for s in wf.SIGNS if wf.font_ok(s)[0])
+    m_ok = sum(1 for s in wf.SIGNS if any(k in s["material"] for k in wf.MATERIAL_KEYWORDS))
+    c_rows = wf.contrast_rows()
+    c_ok = sum(1 for r in c_rows if r["ratio"] >= 4.5)
+    out.append(f"summary: height_ok={h_ok}/{len(units)} font_ok={f_ok}/{len(wf.SIGNS)} "
+               f"material_ok={m_ok}/{len(wf.SIGNS)} contrast_ok={c_ok}/{len(c_rows)}")
     out.append("")
     out.append("[AC2] four viewing-distance rows with standard number")
     rows = wf.type_scale_rows()
