@@ -1,15 +1,15 @@
 Asset inventory
-[signs] count=10 bytes=176084
-  assets/signs/01-entrance-main.svg 16555
-  assets/signs/02-floor-directory.svg 19955
-  assets/signs/03-floor-plan.svg 21710
+[signs] count=10 bytes=176088
+  assets/signs/01-entrance-main.svg 16556
+  assets/signs/02-floor-directory.svg 19956
+  assets/signs/03-floor-plan.svg 21711
   assets/signs/04-directional.svg 21622
   assets/signs/05-zone.svg 15909
   assets/signs/06-door.svg 15437
   assets/signs/07-meeting.svg 15459
   assets/signs/08-workstation.svg 15657
   assets/signs/09-facility.svg 15676
-  assets/signs/10-rules.svg 18104
+  assets/signs/10-rules.svg 18105
 [sheets] count=5 bytes=101930
   assets/sheets/00-hierarchy.svg 14514
   assets/sheets/11-viewing-distance.svg 17269
@@ -18,16 +18,16 @@ Asset inventory
   assets/sheets/14-palette.svg 22148
 [arrows] count=1 bytes=2813
   assets/arrows/arrows-8.svg 2813
-[screenshots] count=15 bytes=1181807
+[screenshots] count=15 bytes=1181751
   docs/screenshots/00-hierarchy.png 101028
-  docs/screenshots/01-entrance-main.png 76950
+  docs/screenshots/01-entrance-main.png 76879
   docs/screenshots/02-floor-directory.png 75224
   docs/screenshots/03-floor-plan.png 77369
   docs/screenshots/04-directional.png 97069
-  docs/screenshots/05-zone.png 73765
-  docs/screenshots/06-door.png 75124
-  docs/screenshots/07-meeting.png 77284
-  docs/screenshots/08-workstation.png 66844
+  docs/screenshots/05-zone.png 73769
+  docs/screenshots/06-door.png 75133
+  docs/screenshots/07-meeting.png 77289
+  docs/screenshots/08-workstation.png 66841
   docs/screenshots/09-facility.png 73899
   docs/screenshots/10-rules.png 67716
   docs/screenshots/11-viewing-distance.png 78906
@@ -41,7 +41,7 @@ Asset inventory
   spec/data/sign-types.json 10125
   spec/data/type-scale.csv 500
   spec/data/type-scale.json 1257
-[spec] count=2 bytes=1262811
+[spec] count=2 bytes=1262774
   spec/16-space-wayfinding-spec.md 16211
-  docs/spec/16-space-wayfinding-spec.pdf 1246600
+  docs/spec/16-space-wayfinding-spec.pdf 1246563
 pdf_pages=24 landscape_pages=16

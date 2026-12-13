@@ -388,7 +388,7 @@ def sign_sheet(sign_item, index, total=15):
     out.append("</g>")
     out.append(dim_h(px, px + pw, py - 34, f"{sign_item['width_mm']}", 13))
     out.append(dim_v(px + pw + 34, py, py + ph, f"{sign_item['height_mm']}", 13))
-    ratio_text = f"图示放大 {s:.2f}×（尺寸以标注为准）" if s >= 0.9 else f"图示比例 1:{1 / s:.1f}（尺寸以标注为准）"
+    ratio_text = f"图示比例 {s:.2f}×（尺寸以标注为准）"
     out.append(t(px + pw / 2, py + ph + 46, f"成品尺寸 {sign_item['width_mm']} × {sign_item['height_mm']} mm · {ratio_text}", 11, MUTED, "middle", "500"))
     for number, by in ((1, py + 26), (2, py + ph * 0.40), (3, py + ph - 26)):
         out.append(line(px - 8, by, px, by, MUTED, 0.8, dash="2 2"))
