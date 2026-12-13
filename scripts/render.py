@@ -110,7 +110,7 @@ def main() -> int:
         lines.append(f"{rel(SPEC_HTML)} -> {rel(SPEC_PDF)} | {message}")
     lines.append(f"rendered_png={len(sources) - failures} failures={failures} edge=msedge")
     out = "\n".join(lines) + "\n"
-    (CHECK_DIR / "render.log").write_text(out, encoding="utf-8")
+    (CHECK_DIR / "render.log").write_text(out, encoding="utf-8", newline="\n")
     print(out)
     return 0 if failures == 0 else 1
 

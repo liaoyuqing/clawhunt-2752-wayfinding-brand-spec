@@ -183,7 +183,7 @@ def main() -> int:
             "<title>16 空间导视规范 S2-BRAND-016</title><style>" + CSS + "</style></head><body>"
             + cover + body + figure_appendix() + "</body></html>")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
+    OUT.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT).as_posix()} chars={len(page)}")
     return 0
 

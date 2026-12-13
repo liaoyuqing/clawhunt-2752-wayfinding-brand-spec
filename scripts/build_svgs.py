@@ -485,6 +485,6 @@ def build_signs():
             svg = directional_sheet(sign_item, 4)
         else:
             svg = sign_sheet(sign_item, count + 1)
-        sign_svg_path(sign_item).write_text(svg, encoding="utf-8")
+        sign_svg_path(sign_item).write_text(svg, encoding="utf-8", newline="\n")
         count += 1
     return count

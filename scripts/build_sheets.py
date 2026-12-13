@@ -302,7 +302,7 @@ def build_arrows_component():
         parts.append("</g></symbol>")
     parts.append("</defs>")
     parts.append("</svg>")
-    (ARROW_DIR / "arrows-8.svg").write_text(chr(10).join(parts), encoding="utf-8")
+    (ARROW_DIR / "arrows-8.svg").write_text(chr(10).join(parts), encoding="utf-8", newline=chr(10))
 
 
 def build_reference_sheets():
@@ -315,7 +315,7 @@ def build_reference_sheets():
         "14-palette.svg": palette_sheet(),
     }
     for name, svg in sheets.items():
-        (SHEET_DIR / name).write_text(svg, encoding="utf-8")
+        (SHEET_DIR / name).write_text(svg, encoding="utf-8", newline=chr(10))
     build_arrows_component()
     return len(sheets)
 

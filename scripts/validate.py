@@ -25,7 +25,7 @@ def check(ok: bool, name: str, detail: str = "") -> bool:
 
 def write_log(name: str, lines: list[str]) -> None:
     CHECKS.mkdir(parents=True, exist_ok=True)
-    (CHECKS / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (CHECKS / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def type_scale_log() -> None:

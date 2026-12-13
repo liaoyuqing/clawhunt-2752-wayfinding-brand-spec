@@ -316,7 +316,7 @@ def write_data() -> dict:
     (DATA_DIR / "type-scale.json").write_text(
         json.dumps({"standard": STANDARD, "clauses": STANDARD_CLAUSE,
                     "formula": "a = 0.01D; 中文字高 >= 0.3a; 英文字高 >= 0.23a; 设计值另按 D/250 复核",
-                    "rows": scale}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+                    "rows": scale}, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8", newline=chr(10))
     with (DATA_DIR / "type-scale.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
         writer.writerow(["distance_m", "symbol_a_mm", "cn_min_mm", "en_min_mm",
@@ -333,7 +333,7 @@ def write_data() -> dict:
             writer.writerow([r["foreground"], r["background"], r["fg_hex"], r["bg_hex"],
                              r["ratio"], r["min"], r["pass"], r["role"]])
     (DATA_DIR / "palette.json").write_text(
-        json.dumps(PALETTE, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+        json.dumps(PALETTE, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8", newline=chr(10))
 
     signs_payload = []
     for s in SIGNS:
@@ -350,7 +350,7 @@ def write_data() -> dict:
         item["contrast_ok"] = item["contrast"] >= PAIR_MIN
         signs_payload.append(item)
     (DATA_DIR / "sign-types.json").write_text(
-        json.dumps(signs_payload, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+        json.dumps(signs_payload, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8", newline=chr(10))
 
     arrows = {
         "standard": "GB/T 10001.1 方向符号；GB/T 20501.1-2013 表 1、6.2、8.3.1",
@@ -369,7 +369,7 @@ def write_data() -> dict:
         ],
     }
     (DATA_DIR / "arrows.json").write_text(
-        json.dumps(arrows, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+        json.dumps(arrows, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8", newline=chr(10))
     return {"scale": scale, "contrasts": contrasts, "signs": signs_payload, "arrows": arrows}
 
 
