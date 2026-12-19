@@ -74,8 +74,8 @@ scripts/            wayfinding.py 数据与计算；build*.py 生成 SVG；md2ht
 spec/               规范正文 Markdown；data/ 计算数据（CSV/JSON）
 docs/screenshots/   15 张 1600×1200 PNG（04 为 1600×1520）
 docs/spec/          规范 HTML 与 PDF
-docs/checks/        校验日志（type-scale / contrast / spec-validation / text-fit / ac-states / assets / hygiene / render / validate / tests）
-figma/              Figma 页面结构、Figma 导入说明
+docs/checks/        校验日志（type-scale / contrast / spec-validation / text-fit / ac-states / assets / hygiene / render / validate / tests / figma-file）
+figma/              Figma 源文件 2752-space-wayfinding.fig（页面 16 空间导视规范：15 画板 + 8 Arrow 组件）、page-map.json 与说明
 tests/              unittest 测试套件
 ```
 
@@ -125,7 +125,9 @@ tests/              unittest 测试套件
 
 ## 5 Figma 对接
 
-需求要求 Figma 页面「16 空间导视规范」。本仓库提供导入就绪的 15 张 SVG 与页面/画板映射（`figma/README.md`、`figma/page-map.json`）：在 Figma 中新建同名页面，按映射创建 15 个 frame（1600×1200，04 为 1600×1520），逐个 Place image 导入 SVG 即可保留矢量与文字。仓库不包含 `.fig` 二进制文件。
+需求要求 Figma 页面「16 空间导视规范」。仓库提供可导入查看的 Figma 源文件 `figma/2752-space-wayfinding.fig`（410,451 字节，fig-kiwi v101）：仅 1 页 `16 空间导视规范`，顶层 15 个画板（名称与 `figma/page-map.json` 一致，1600×1200，04 方向牌 1600×1520，4 列网格排布）与 8 个 `Arrow / N…NW` 组件（100×100，描边 #10222E，y=5790）、1 行组件库标题文本；节点统计 FRAME 23 / VECTOR 613 / TEXT 901 / GROUP 55 / COMPONENT 8。
+
+查看：在 Figma 中 `File → Import` 选择该 `.fig`（或 OpenPencil 0.18.0 打开）。结构由 `openpencil info/tree/eval` 解析校验，逐项结果见 `docs/checks/figma-file.log`；未在 Figma Desktop 客户端内打开验证。若修改规范，可重跑 `build.py`/`md2html.py` 后用 `assets/**.svg` 按 `figma/page-map.json` 重建画板，步骤保留在 `figma/README.md`。
 
 ## 6 已知限制
 

@@ -1,0 +1,60 @@
+Figma source file verification (order 2752, rework 1)
+file=figma/2752-space-wayfinding.fig
+bytes=410451
+sha256=5b5138387a0f602dc005336277d2a63d50722377283b73129467da6d1d64c04c
+format=fig-kiwi v101
+tool=openpencil 0.18.0 CLI (info / tree / eval)
+command_info=node openpencil.js info figma/2752-space-wayfinding.fig --json
+pages=1
+page_name=16 空间导视规范
+total_nodes=1600
+node_types=FRAME:23 VECTOR:613 TEXT:901 GROUP:55 COMPONENT:8
+top_level_types=FRAME:15 TEXT:1 COMPONENT:8
+fonts=Microsoft YaHei, Noto Sans SC
+
+[frames] count=15
+00 导视层级体系 / Wayfinding Hierarchy | x=0 y=0 1600x1200
+01 入口主标识 / Entrance Main Sign | x=1720 y=0 1600x1200
+02 楼层总索引 / Floor Directory | x=3440 y=0 1600x1200
+03 楼层平面导览图 / Floor Guide Map | x=5160 y=0 1600x1200
+04 方向指示牌 / Directional Sign | x=0 y=1340 1600x1520
+05 区域识别牌 / Zone Identification | x=1720 y=1340 1600x1200
+06 门牌 / Door Plate | x=3440 y=1340 1600x1200
+07 会议室牌 / Meeting Room Plate | x=5160 y=1340 1600x1200
+08 工位牌 / Workstation Plate | x=0 y=3000 1600x1200
+09 公共设施牌 / Facility Sign | x=1720 y=3000 1600x1200
+10 提示与规定牌 / House Rules Sign | x=3440 y=3000 1600x1200
+11 视距与字高 / Viewing Distance | x=5160 y=3000 1600x1200
+12 八方向箭头 / 8-Direction Arrows | x=0 y=4340 1600x1200
+13 楼层导览图示例 / Floor Guide Example | x=1720 y=4340 1600x1200
+14 色彩材质与对比度 / Colour Material Contrast | x=3440 y=4340 1600x1200
+
+[components] count=8
+Arrow / N | x=0 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / NE | x=160 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / E | x=320 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / SE | x=480 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / S | x=640 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / SW | x=800 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / W | x=960 y=5790 100x100 | vector stroke #10222E weight 12
+Arrow / NW | x=1120 y=5790 100x100 | vector stroke #10222E weight 12
+component_label=组件库 / Arrow · 8 方向箭头（100 × 100，Ink #10222E）
+
+[checks]
+page_count_ok=1 -> PASS
+page_name_ok=16 空间导视规范 -> PASS
+frame_count_ok=15 -> PASS
+frame_04_size_ok=1600x1520 -> PASS
+frame_other_size_ok=1600x1200 -> PASS
+frame_grid_ok=x 0/1720/3440/5160 y 0/1340/3000/4340 -> PASS
+component_count_ok=8 -> PASS
+component_size_ok=100x100 -> PASS
+component_names_ok=Arrow / N, NE, E, SE, S, SW, W, NW -> PASS
+component_stroke_ok=#10222E -> PASS
+
+[regression]
+python scripts/validate.py -> checks=31 failures=0 EXIT 0
+python -m unittest discover -s tests -v -> Ran 24 tests OK EXIT 0
+python scripts/selftest.py -> selftest: OK checks=49 EXIT 0
+svg_pdf_unchanged=yes (no rebuild performed)
+result=PASS
